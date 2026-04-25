@@ -1,0 +1,26 @@
+name: Hash Chain Verification
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Generate hash e6f990d4
+        run: |
+          SECRET="${{ secrets.MY_SECRET }}"
+          VERIFY_HASH=$(echo -n "${SECRET}github-verified" | sha256sum | cut -c1-10)
+          echo $VERIFY_HASH > verify.txt
+          echo "Verify hash: $VERIFY_HASH"
+
+      - name: Upload artifact e6f990d4
+        uses: actions/upload-artifact@v4
+        with:
+          name: verify-hash-e6f990d4
+          path: verify.txt
